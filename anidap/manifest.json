@@ -1,0 +1,17 @@
+{
+  "id": "anidap",
+  "name": "Anidap",
+  "version": "0.1.0",
+  "color": "#6366F1",
+  "hosts": [
+    "anidap.lol"
+  ],
+  "sources": [
+    {
+      "id": "anidap",
+      "name": "Anidap",
+      "kind": "shows"
+    }
+  ],
+  "apiVersion": 1
+}

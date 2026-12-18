@@ -1,0 +1,17 @@
+{
+  "id": "anikage",
+  "name": "Anikage",
+  "version": "0.1.0",
+  "color": "#6366F1",
+  "hosts": [
+    "anikage.cc"
+  ],
+  "sources": [
+    {
+      "id": "anikage",
+      "name": "Anikage",
+      "kind": "shows"
+    }
+  ],
+  "apiVersion": 1
+}

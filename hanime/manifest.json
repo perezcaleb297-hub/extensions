@@ -1,0 +1,17 @@
+{
+  "id": "hanime",
+  "name": "Hanime",
+  "version": "0.1.0",
+  "color": "#6366F1",
+  "hosts": [
+    "hanime.tv"
+  ],
+  "sources": [
+    {
+      "id": "hanime",
+      "name": "Hanime",
+      "kind": "shows"
+    }
+  ],
+  "apiVersion": 1
+}

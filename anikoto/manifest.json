@@ -1,0 +1,17 @@
+{
+  "id": "anikoto",
+  "name": "AniKoto",
+  "version": "0.1.0",
+  "color": "#6366F1",
+  "hosts": [
+    "anikototv.to"
+  ],
+  "sources": [
+    {
+      "id": "anikoto",
+      "name": "AniKoto",
+      "kind": "shows"
+    }
+  ],
+  "apiVersion": 1
+}

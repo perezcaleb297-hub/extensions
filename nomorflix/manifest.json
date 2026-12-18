@@ -1,0 +1,17 @@
+{
+  "id": "nomorflix",
+  "name": "NomorFlix",
+  "version": "0.1.0",
+  "color": "#6366F1",
+  "hosts": [
+    "nomorflix.pro"
+  ],
+  "sources": [
+    {
+      "id": "nomorflix",
+      "name": "NomorFlix",
+      "kind": "shows"
+    }
+  ],
+  "apiVersion": 1
+}

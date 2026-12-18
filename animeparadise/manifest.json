@@ -1,0 +1,17 @@
+{
+  "id": "animeparadise",
+  "name": "AnimeParadise",
+  "version": "0.1.0",
+  "color": "#6366F1",
+  "hosts": [
+    "animeparadise.moe"
+  ],
+  "sources": [
+    {
+      "id": "animeparadise",
+      "name": "AnimeParadise",
+      "kind": "shows"
+    }
+  ],
+  "apiVersion": 1
+}

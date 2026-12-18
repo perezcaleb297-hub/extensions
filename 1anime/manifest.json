@@ -1,0 +1,17 @@
+{
+  "id": "1anime",
+  "name": "1Anime",
+  "version": "0.1.0",
+  "color": "#6366F1",
+  "hosts": [
+    "1anime.app"
+  ],
+  "sources": [
+    {
+      "id": "1anime",
+      "name": "1Anime",
+      "kind": "shows"
+    }
+  ],
+  "apiVersion": 1
+}

@@ -1,0 +1,17 @@
+{
+  "id": "hentaimama",
+  "name": "HentaiMama",
+  "version": "0.1.0",
+  "color": "#6366F1",
+  "hosts": [
+    "hentaimama.io"
+  ],
+  "sources": [
+    {
+      "id": "hentaimama",
+      "name": "HentaiMama",
+      "kind": "shows"
+    }
+  ],
+  "apiVersion": 1
+}

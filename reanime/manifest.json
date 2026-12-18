@@ -1,0 +1,17 @@
+{
+  "id": "reanime",
+  "name": "ReAnime",
+  "version": "0.1.0",
+  "color": "#6366F1",
+  "hosts": [
+    "reanime.cz"
+  ],
+  "sources": [
+    {
+      "id": "reanime",
+      "name": "ReAnime",
+      "kind": "shows"
+    }
+  ],
+  "apiVersion": 1
+}

@@ -1,0 +1,17 @@
+{
+  "id": "playback-diagnostic",
+  "name": "Playback Diagnostic",
+  "version": "0.1.0",
+  "color": "#6366F1",
+  "hosts": [
+    "example.invalid"
+  ],
+  "sources": [
+    {
+      "id": "playback-diagnostic",
+      "name": "Playback Diagnostic",
+      "kind": "shows"
+    }
+  ],
+  "apiVersion": 1
+}

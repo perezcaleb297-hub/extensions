@@ -3,6 +3,72 @@
   "name": "Senpwai Extensions",
   "extensions": [
     {
+      "id": "1anime",
+      "name": "1Anime",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "path": "1anime",
+      "files": {
+        "manifest.json": "f5109492c178dbdd5766dbfd1eb6e81ada6617a4dd35cde21517f37fa9685c9e",
+        "index.js": "667b0476e6e568752b8ff1992c2be30fcdf4885e214712c7bdccab82f50cda67"
+      }
+    },
+    {
+      "id": "allwish",
+      "name": "AllWish",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "path": "allwish",
+      "files": {
+        "manifest.json": "b7c9ea40783458c62836a01256cee8fd7ebb2ecddd46db15d178b38287c3edea",
+        "index.js": "e00411fc77f28a1ada720d9b989e8cddfa6515ea576c8183d9509970f9e9d5de"
+      }
+    },
+    {
+      "id": "anichi",
+      "name": "Anichi",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "path": "anichi",
+      "files": {
+        "manifest.json": "77e4e0b666d147dcd194b0adfc32a8469425f523f45005b3c5c792bf7393dc0d",
+        "index.js": "8c2006a283c5a209d233d47c20669948260d65fb697c819bf728a2b229c505bc"
+      }
+    },
+    {
+      "id": "anidap",
+      "name": "Anidap",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "path": "anidap",
+      "files": {
+        "manifest.json": "5b2dd993932744099d5fccaf210ffd5db42a8192b8cc3ec314fb8fc952f077e8",
+        "index.js": "46f660f2458e8a8f373918b8ae0cf5f6b7e8d2e18cea2b96d99002bc12f45d89"
+      }
+    },
+    {
+      "id": "anikage",
+      "name": "Anikage",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "path": "anikage",
+      "files": {
+        "manifest.json": "a820a2f3cf2895184d681d496d773348153abc396ee23652f36ae9c5c481b5d8",
+        "index.js": "02bd1c4471c49f4803e68c1fd31d1e14bb5b5f40aa19e0400cfc7c7038c5f9a4"
+      }
+    },
+    {
+      "id": "anikoto",
+      "name": "AniKoto",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "path": "anikoto",
+      "files": {
+        "manifest.json": "af0408c3a2a36abe78cccf745f92ab62d7be7f92db78a594c025aa44507d460e",
+        "index.js": "39db83254c01ca801fbe523d2796d9e87f5170250fb07a3f55eb4e8e832ef0d0"
+      }
+    },
+    {
       "id": "animeheaven",
       "name": "AnimeHeaven",
       "version": "1.0.1",
@@ -12,6 +78,17 @@
         "manifest.json": "5866d4850dc9f5d5937b2f210b604905b408e1448cfe3efe416ee524b3926e2c",
         "index.js": "c7a6b06718693fa54d0ae18eb7fb98ce4a68b1e42ea7accf8c3df928495d4303",
         "icon.png": "b452beab240f8f9b3bd4ca14ed7081f30ad2726df00ad8521d21eecbf2d2f71d"
+      }
+    },
+    {
+      "id": "animekai",
+      "name": "AnimeKai",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "path": "animekai",
+      "files": {
+        "manifest.json": "88a9245a8bc80660fb656029b5e9bf305aa235095ab622362398ed1a00b2349b",
+        "index.js": "490e7959f6c5af8b4b399e7e867a02536159906615226a0bf5d004b980b46800"
       }
     },
     {
@@ -27,6 +104,127 @@
       }
     },
     {
+      "id": "animeparadise",
+      "name": "AnimeParadise",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "path": "animeparadise",
+      "files": {
+        "manifest.json": "0e6d8cea68b39dbcf8d20f2796f6f07e7a9e9b325aa48a09dc033b42f45f3897",
+        "index.js": "df573c0a1691aa4c6dbe779edd5dac8568304bad1a2ca90fd0132b3e3666700f"
+      }
+    },
+    {
+      "id": "animeroute",
+      "name": "AnimeRoute",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "path": "animeroute",
+      "files": {
+        "manifest.json": "18e09b8cab106ca6d66c095745268e8d55dd3de04afedbbebfdc2e438c1823fa",
+        "index.js": "a0c6218b5055593707fbb069cfb02d1eff7f92d25606b39a2606f43271162eec"
+      }
+    },
+    {
+      "id": "anipm",
+      "name": "AniPM",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "path": "anipm",
+      "files": {
+        "manifest.json": "48b8c275b761dd62132031a2c07634823ac4fac8d59a20eb2d145a80dae74eb7",
+        "index.js": "d7e34027a30f3cfe8db84939ef2dff76ee9cd1411430ee073f156bc5abfd2e51"
+      }
+    },
+    {
+      "id": "aniwave",
+      "name": "AniWave",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "path": "aniwave",
+      "files": {
+        "manifest.json": "c4aeea4c03d5fe8d6c0f24256d31a9ca72b642e53989db5337317e1973825210",
+        "index.js": "c249d5210a15d14138197c178ec25013a2a5dd730455f48a3a58e2410fbf48df"
+      }
+    },
+    {
+      "id": "hanime",
+      "name": "Hanime",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "path": "hanime",
+      "files": {
+        "manifest.json": "36b10793f029114f2b2c74b563655bbf3f8382abe575c811b3bef893def30f33",
+        "index.js": "2781916cb17ecbe435922389c8dc41aa7c6e9a088cb90e5eb6a349e367d31b14"
+      }
+    },
+    {
+      "id": "hentaimama",
+      "name": "HentaiMama",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "path": "hentaimama",
+      "files": {
+        "manifest.json": "a8c7dca8c0006e525c76ad547e7ae85e9ee5946daf16a3ef6dda387f64a62615",
+        "index.js": "9e04fa5a0178cff7220f440398094a6b1ad16dc650a951ab56806fb3d9f041a8"
+      }
+    },
+    {
+      "id": "hianime",
+      "name": "HiAnime",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "path": "hianime",
+      "files": {
+        "manifest.json": "631ff0cb664353db0f327a6e140c06d9c43306566094f715ba82608c72a2ff88",
+        "index.js": "9fcabb51dfefa7a148cd5bbc88339d37d19f5544d56870ed55025bd9a5fada53"
+      }
+    },
+    {
+      "id": "justanime",
+      "name": "JustAnime",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "path": "justanime",
+      "files": {
+        "manifest.json": "6d675106312867bf88f36e0b6d210ea0b870c6c37663af63e526d7b784cdfacf",
+        "index.js": "6a9911735c334e81af00c3744218df4e5e4d8234be2ac795325fc1f445c9f9c1"
+      }
+    },
+    {
+      "id": "miruro",
+      "name": "Miruro",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "path": "miruro",
+      "files": {
+        "manifest.json": "9d3f9861abe05c8423a891b3c5de543877686c6dc6edc99e469420f7eb1b534e",
+        "index.js": "c8977991cf60d550ce5742f51d11f80c4dc06f4e88e028516688a4177d2fe825"
+      }
+    },
+    {
+      "id": "myronix",
+      "name": "MyroniX",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "path": "myronix",
+      "files": {
+        "manifest.json": "d508ff4e62cd73193c288fd865a66ac094c1e5850a144b44667b8c777e3f8ab3",
+        "index.js": "86b65d7c72ff75289001d7009a4d9fb9d6922d24812a07b1d9274d151079c08f"
+      }
+    },
+    {
+      "id": "nomorflix",
+      "name": "NomorFlix",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "path": "nomorflix",
+      "files": {
+        "manifest.json": "319f919a78c5b0b134550ea39cc36d2d0cc0796ea2a099b4bb1ce71135aa4bab",
+        "index.js": "b03ae66291e4588cbc705180d5af1476a7e6c18df032d7e1d63c0e321551d93f"
+      }
+    },
+    {
       "id": "nyaa",
       "name": "Nyaa",
       "version": "1.1.1",
@@ -36,6 +234,39 @@
         "manifest.json": "295f0ba6e1c7adefa40d14fc5208e529c20b168c8e84ba2a0bdc48c1ff625f7e",
         "index.js": "c56420780b6441100f1608113201a193d2eb133e21915c131c7df1bbddc11b99",
         "icon.png": "03cefc9a0c579bf2ea221b71b55514475f3a6c4a92713038d18a9ffee3b310c9"
+      }
+    },
+    {
+      "id": "playback-diagnostic",
+      "name": "Playback Diagnostic",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "path": "playback-diagnostic",
+      "files": {
+        "manifest.json": "6caf356117e0b43f2792d43e5b17a75d5422012badc14e09bf6460e82a23bc31",
+        "index.js": "1e20b6ccc798962c1600a30da1633216c3f2be0750a77393d11f1067568202ec"
+      }
+    },
+    {
+      "id": "reanime",
+      "name": "ReAnime",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "path": "reanime",
+      "files": {
+        "manifest.json": "6642a2764d344c6c29c92d303c26b8046b92ec143f0e296f5f73721805cf9117",
+        "index.js": "feb669e24242d60c76bb3f12772792e5d343e4abe26b3cc57c42f42a01aedc8f"
+      }
+    },
+    {
+      "id": "senshi",
+      "name": "Senshi",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "path": "senshi",
+      "files": {
+        "manifest.json": "8045b62641bbc374d345b7bd4828f470b31dbd7f0cfd92101fa5b9cf800d2601",
+        "index.js": "6c4d4d839f077b9f95d02525e4b903c7de9dcac570887e9e490dd231a2127d01"
       }
     },
     {

@@ -1,0 +1,17 @@
+{
+  "id": "senshi",
+  "name": "Senshi",
+  "version": "0.1.0",
+  "color": "#6366F1",
+  "hosts": [
+    "senshi.to"
+  ],
+  "sources": [
+    {
+      "id": "senshi",
+      "name": "Senshi",
+      "kind": "shows"
+    }
+  ],
+  "apiVersion": 1
+}

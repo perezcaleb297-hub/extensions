@@ -1,0 +1,17 @@
+{
+  "id": "justanime",
+  "name": "JustAnime",
+  "version": "0.1.0",
+  "color": "#6366F1",
+  "hosts": [
+    "justanime.to"
+  ],
+  "sources": [
+    {
+      "id": "justanime",
+      "name": "JustAnime",
+      "kind": "shows"
+    }
+  ],
+  "apiVersion": 1
+}

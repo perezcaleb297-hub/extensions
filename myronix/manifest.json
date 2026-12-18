@@ -1,0 +1,17 @@
+{
+  "id": "myronix",
+  "name": "MyroniX",
+  "version": "0.1.0",
+  "color": "#6366F1",
+  "hosts": [
+    "myronix.strangled.net"
+  ],
+  "sources": [
+    {
+      "id": "myronix",
+      "name": "MyroniX",
+      "kind": "shows"
+    }
+  ],
+  "apiVersion": 1
+}
