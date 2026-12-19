@@ -183,12 +183,12 @@
     {
       "id": "justanime",
       "name": "JustAnime",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "apiVersion": 1,
       "path": "justanime",
       "files": {
-        "manifest.json": "0f902c82924fe1e276ded0c915710d8c89521747c104e718719903b345ac4880",
-        "index.js": "7bdb275d3ce047e7ad00936bbd6795adc6719e487b223ecbb6e403610fde4888"
+        "manifest.json": "9c489a924dec017f4828633d08be139c7c59148ae08031a50a47cf8657da66f2",
+        "index.js": "6574f2821c625e3b2d20336dcdad696af09c47b5b96c10fafffb1919b27c9c2d"
       }
     },
     {
