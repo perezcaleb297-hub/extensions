@@ -11,10 +11,10 @@ class SourceError extends Error {
 function extractList(payload) {
   if (Array.isArray(payload)) return payload;
   if (!payload || typeof payload !== 'object') return [];
-  for (const key of ['episodes', 'data', 'items', 'results', 'sources', 'streams']) {
+  for (const key of ['episodes', 'data', 'items', 'results', 'sources', 'streams', 'links']) {
     if (Array.isArray(payload[key])) return payload[key];
     if (payload[key] && typeof payload[key] === 'object') {
-      for (const nested of ['episodes', 'items', 'results', 'list', 'sources', 'streams']) {
+      for (const nested of ['episodes', 'items', 'results', 'list', 'sources', 'streams', 'links']) {
         if (Array.isArray(payload[key][nested])) return payload[key][nested];
       }
     }
@@ -43,12 +43,11 @@ function resolveUrl(href, fallbackBase = BASE_URL) {
   }
 }
 
-const miruroSource = {
-  id: 'miruro',
-  name: 'Miruro',
-
+const miruro = {
   async search(query, ctx) {
     const q = typeof query === 'string' ? query : (query?.title ?? query?.q ?? '');
+    if (!String(q).trim()) return [];
+
     const pageRes = await ctx.http.get(`${BASE_URL}/search`, {
       query: { q },
       headers: {
@@ -178,7 +177,7 @@ const miruroSource = {
     return episodes;
   },
 
-  async streams(episode, ctx) {
+  async links(_anime, episode, ctx) {
     const targetUrl = resolveUrl(episode?.data?.href || episode?.id || '');
     if (!targetUrl) return [];
 
@@ -201,8 +200,7 @@ const miruroSource = {
           return {
             id: String(s.id ?? `stream-${idx}`),
             url: resolveUrl(url, targetUrl),
-            quality: s.quality || s.resolution || 'auto',
-            isM3u8: String(url).includes('.m3u8'),
+            audio: String(s?.category ?? s?.audio ?? s?.type ?? '').toLowerCase().includes('dub') ? 'en' : 'ja',
           };
         })
         .filter(Boolean);
@@ -214,8 +212,7 @@ const miruroSource = {
         return m3u8Matches.map((m, idx) => ({
           id: `hls-${idx}`,
           url: m[0],
-          quality: 'auto',
-          isM3u8: true,
+          audio: 'ja',
         }));
       }
     }
@@ -226,6 +223,6 @@ const miruroSource = {
 
 registerExtension({
   sources: {
-    miruro: miruroSource,
+    miruro,
   },
 });

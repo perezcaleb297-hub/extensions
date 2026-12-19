@@ -1,18 +1,23 @@
 {
-  "apiVersion": 1,
   "id": "miruro",
   "name": "Miruro",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "apiVersion": 1,
   "color": "#6366F1",
-  "hosts": [
-    "www.miruro.to",
-    "miruro.to"
-  ],
+  "hosts": ["www.miruro.to", "miruro.to"],
+  "browserHosts": [],
+  "hostConcurrency": {
+    "www.miruro.to": 4,
+    "miruro.to": 4
+  },
   "sources": [
     {
       "id": "miruro",
       "name": "Miruro",
-      "kind": "shows"
+      "priority": 40,
+      "capabilities": [],
+      "maxConcurrentEpisodes": 4
     }
-  ]
+  ],
+  "settings": []
 }
