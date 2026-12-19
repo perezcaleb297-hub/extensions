@@ -1,178 +1,231 @@
-// @ts-check
-/// <reference path="../extension-api.d.ts" />
-
 const BASE_URL = 'https://www.miruro.to';
 
-/**
- * Safely extract a list of anime items from a JSON payload or HTML fallback.
- * @param {any} payload
- * @returns {any[]}
- */
+class SourceError extends Error {
+  constructor(message, metadata = {}) {
+    super(message);
+    this.name = 'SourceError';
+    this.metadata = metadata;
+  }
+}
+
 function extractList(payload) {
   if (Array.isArray(payload)) return payload;
-  if (Array.isArray(payload?.data)) return payload.data;
-  if (Array.isArray(payload?.results)) return payload.results;
-  if (Array.isArray(payload?.items)) return payload.items;
+  if (!payload || typeof payload !== 'object') return [];
+  for (const key of ['episodes', 'data', 'items', 'results', 'sources', 'streams']) {
+    if (Array.isArray(payload[key])) return payload[key];
+    if (payload[key] && typeof payload[key] === 'object') {
+      for (const nested of ['episodes', 'items', 'results', 'list', 'sources', 'streams']) {
+        if (Array.isArray(payload[key][nested])) return payload[key][nested];
+      }
+    }
+  }
   return [];
 }
 
-/**
- * Normalize raw items into Senpwai `Anime` records.
- * @param {any[]} items
- * @returns {Anime[]}
- */
-function toAnimeList(items) {
-  /** @type {Anime[]} */
-  const out = [];
-  for (const item of items) {
-    const id = String(item?.id ?? item?.slug ?? item?.anilistId ?? item?.malId ?? '').trim();
-    const title = String(
-      item?.title?.english ??
-        item?.title?.romaji ??
-        item?.title?.userPreferred ??
-        item?.title ??
-        item?.name ??
-        '',
-    ).trim();
-    if (!id || !title) continue;
+function tryParseJson(body) {
+  if (body && typeof body === 'object') return body;
+  if (typeof body !== 'string') return null;
+  const trimmed = body.trim();
+  if (!trimmed.startsWith('{') && !trimmed.startsWith('[')) return null;
+  try {
+    return JSON.parse(trimmed);
+  } catch {
+    return null;
+  }
+}
 
-    /** @type {string[]} */
-    const altTitles = [];
-    if (typeof item?.title === 'object' && item.title) {
-      for (const v of Object.values(item.title)) {
-        if (typeof v === 'string' && v.trim() && v.trim() !== title) {
-          altTitles.push(v.trim());
+function resolveUrl(href, fallbackBase = BASE_URL) {
+  if (!href) return '';
+  try {
+    return new URL(href, fallbackBase).toString();
+  } catch {
+    return href;
+  }
+}
+
+const miruroSource = {
+  id: 'miruro',
+  name: 'Miruro',
+
+  async search(query, ctx) {
+    const q = typeof query === 'string' ? query : (query?.title ?? query?.q ?? '');
+    const pageRes = await ctx.http.get(`${BASE_URL}/search`, {
+      query: { q },
+      headers: {
+        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+      },
+      allowErrorStatus: true,
+    });
+
+    if (!pageRes.ok) {
+      throw new SourceError(`Miruro search failed (${pageRes.status})`, { status: pageRes.status, q });
+    }
+
+    const parsedJson = tryParseJson(pageRes.body);
+    if (parsedJson) {
+      const items = extractList(parsedJson);
+      return items
+        .map((item, idx) => {
+          const title = item.title?.english || item.title?.romaji || item.title || item.name || '';
+          const id = String(item.id ?? item.slug ?? item.malId ?? item.anilistId ?? idx);
+          const href = item.url || item.href || `/anime/${encodeURIComponent(id)}`;
+          if (!title) return null;
+          return { id, title: String(title).trim(), data: { href } };
+        })
+        .filter(Boolean);
+    }
+
+    const html = typeof pageRes.body === 'string' ? pageRes.body : '';
+    const doc = await ctx.html.parse(html);
+    const cards = await doc.select('a[href*="/watch"], a[href*="/anime/"]', {
+      fields: { href: '@href', title: '@text' },
+    });
+
+    const results = [];
+    const seen = new Set();
+    for (const card of cards) {
+      const href = card.fields?.href ?? '';
+      const title = (card.fields?.title ?? '').trim();
+      if (!href || !title) continue;
+      const cleanPath = href.split('?')[0].split('/').filter(Boolean);
+      const id = cleanPath.pop() ?? href;
+      const key = `${id}::${title.toLowerCase()}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      results.push({ id, title, data: { href } });
+    }
+    return results;
+  },
+
+  async episodes(anime, _range, ctx) {
+    const animeId = String(anime?.id ?? '');
+    const episodes = [];
+
+    if (animeId) {
+      const apiRes = await ctx.http.get(`${BASE_URL}/api/episodes/${encodeURIComponent(animeId)}`, {
+        headers: {
+          Accept: 'application/json, text/plain, */*',
+        },
+        allowErrorStatus: true,
+      });
+
+      if (apiRes.ok) {
+        const parsed = tryParseJson(apiRes.body);
+        if (parsed) {
+          const raw = extractList(parsed);
+          for (let i = 0; i < raw.length; i++) {
+            const ep = raw[i];
+            if (!ep || typeof ep !== 'object') continue;
+            const epNum = Number(ep.number ?? ep.episode ?? i + 1);
+            episodes.push({
+              id: String(ep.id ?? ep.episodeId ?? `${animeId}-ep-${epNum}`),
+              number: Number.isFinite(epNum) ? epNum : i + 1,
+              title: String(ep.title || ep.name || `Episode ${Number.isFinite(epNum) ? epNum : i + 1}`).trim(),
+              data: {
+                href: ep.url || ep.href || anime?.data?.href || '',
+                episodeId: ep.id ?? ep.episodeId ?? null,
+                number: Number.isFinite(epNum) ? epNum : i + 1,
+              },
+            });
+          }
+          if (episodes.length > 0) return episodes;
         }
       }
     }
-    if (Array.isArray(item?.synonyms)) {
-      for (const s of item.synonyms) {
-        if (typeof s === 'string' && s.trim()) altTitles.push(s.trim());
+
+    const pageUrl = resolveUrl(anime?.data?.href || `/anime/${encodeURIComponent(animeId)}`);
+    if (!pageUrl) return episodes;
+
+    const pageRes = await ctx.http.get(pageUrl, {
+      headers: {
+        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+      },
+      allowErrorStatus: true,
+    });
+
+    if (pageRes.ok && typeof pageRes.body === 'string') {
+      const doc = await ctx.html.parse(pageRes.body);
+      const links = await doc.select('a[href*="/watch"], a[href*="episode"]', {
+        fields: { href: '@href', title: '@text' },
+      });
+
+      const seen = new Set();
+      let counter = 1;
+      for (const item of links) {
+        const href = item.fields?.href ?? '';
+        if (!href) continue;
+        const resolved = resolveUrl(href, pageUrl);
+        if (seen.has(resolved)) continue;
+        seen.add(resolved);
+
+        const label = (item.fields?.title ?? '').trim();
+        const match = label.match(/(\d+(?:\.\d+)?)/);
+        const epNum = match ? Number(match[1]) : counter;
+
+        episodes.push({
+          id: resolved,
+          number: Number.isFinite(epNum) ? epNum : counter,
+          title: label || `Episode ${counter}`,
+          data: {
+            href: resolved,
+            number: Number.isFinite(epNum) ? epNum : counter,
+          },
+        });
+        counter += 1;
       }
     }
 
-    const year = typeof item?.year === 'number' ? item.year : undefined;
-    out.push({
-      id,
-      title,
-      altTitles: altTitles.length ? altTitles : undefined,
-      year,
-      data: item,
+    return episodes;
+  },
+
+  async streams(episode, ctx) {
+    const targetUrl = resolveUrl(episode?.data?.href || episode?.id || '');
+    if (!targetUrl) return [];
+
+    const res = await ctx.http.get(targetUrl, {
+      headers: {
+        Accept: 'application/json, text/html, */*',
+      },
+      allowErrorStatus: true,
     });
-  }
-  return out;
-}
+
+    if (!res.ok) return [];
+
+    const parsed = tryParseJson(res.body);
+    if (parsed) {
+      const list = extractList(parsed);
+      return list
+        .map((s, idx) => {
+          const url = s?.url || s?.file || s?.src || s?.link || '';
+          if (!url) return null;
+          return {
+            id: String(s.id ?? `stream-${idx}`),
+            url: resolveUrl(url, targetUrl),
+            quality: s.quality || s.resolution || 'auto',
+            isM3u8: String(url).includes('.m3u8'),
+          };
+        })
+        .filter(Boolean);
+    }
+
+    if (typeof res.body === 'string') {
+      const m3u8Matches = [...res.body.matchAll(/https?:\/\/[^\s"'<>\\]+\.m3u8[^\s"'<>\\]*/gi)];
+      if (m3u8Matches.length > 0) {
+        return m3u8Matches.map((m, idx) => ({
+          id: `hls-${idx}`,
+          url: m[0],
+          quality: 'auto',
+          isM3u8: true,
+        }));
+      }
+    }
+
+    return [];
+  },
+};
 
 registerExtension({
   sources: {
-    miruro: {
-      async search(query, ctx) {
-        const q = query.trim();
-        if (!q) return [];
-
-        const apiRes = await ctx.http.get(`${BASE_URL}/api/search`, {
-          query: { q },
-          responseType: 'json',
-          allowErrorStatus: true,
-        });
-
-        if (apiRes.ok) {
-          const parsed = toAnimeList(extractList(apiRes.body));
-          if (parsed.length > 0) return parsed;
-        }
-
-        const pageRes = await ctx.http.get(`${BASE_URL}/search`, {
-          query: { q },
-          allowErrorStatus: true,
-        });
-        if (!pageRes.ok) {
-          throw new SourceError(`Miruro search failed (${pageRes.status})`);
-        }
-
-        const doc = await ctx.html.parse(pageRes.body);
-        const cards = await doc.select('a[href*="/watch"], a[href*="/anime/"]', {
-          fields: { href: '@href', title: '@text' },
-        });
-
-        /** @type {Anime[]} */
-        const results = [];
-        for (const card of cards) {
-          const href = card.fields.href ?? '';
-          const title = (card.fields.title ?? '').trim();
-          if (!href || !title) continue;
-          const id = href.split('?')[0].split('/').filter(Boolean).pop() ?? href;
-          results.push({ id, title, data: { href } });
-        }
-        return results;
-      },
-
-      async episodes(anime, _range, ctx) {
-        const res = await ctx.http.get(`${BASE_URL}/api/episodes/${encodeURIComponent(anime.id)}`, {
-          responseType: 'json',
-          allowErrorStatus: true,
-        });
-
-        /** @type {Episode[]} */
-        const episodes = [];
-        if (res.ok) {
-          const raw = extractList(res.body);
-          for (let i = 0; i < raw.length; i++) {
-            const ep = raw[i];
-            const num = Number(ep?.number ?? ep?.episode ?? ep?.ep ?? i + 1);
-            if (!Number.isFinite(num) || num <= 0 || !Number.isInteger(num)) continue;
-            const epId = String(ep?.id ?? ep?.episodeId ?? `${anime.id}-ep-${num}`);
-            episodes.push({ number: num, id: epId, data: ep });
-          }
-        }
-
-        if (episodes.length === 0) {
-          throw new SourceError(`No episodes returned from Miruro for "${anime.title}"`, {
-            animeId: anime.id,
-          });
-        }
-        return episodes;
-      },
-
-      async links(anime, episode, ctx) {
-        const res = await ctx.http.get(`${BASE_URL}/api/sources`, {
-          query: {
-            animeId: anime.id,
-            episodeId: episode.id,
-            ep: episode.number,
-          },
-          responseType: 'json',
-          allowErrorStatus: true,
-        });
-
-        /** @type {Link[]} */
-        const links = [];
-        if (res.ok) {
-          const raw = extractList(res.body);
-          for (let i = 0; i < raw.length; i++) {
-            const src = raw[i];
-            const url = typeof src?.url === 'string' ? src.url : typeof src?.file === 'string' ? src.file : undefined;
-            const audio =
-              src?.dub === true || String(src?.type ?? '').toLowerCase() === 'dub'
-                ? 'en'
-                : 'ja';
-            links.push({
-              id: String(src?.id ?? `${episode.id}-${i}`),
-              url,
-              audio,
-              headers: { Referer: `${BASE_URL}/` },
-              data: src,
-            });
-          }
-        }
-
-        if (links.length === 0) {
-          throw new SourceError(`No stream/download links found on Miruro for episode ${episode.number}`, {
-            animeId: anime.id,
-            episodeId: episode.id,
-          });
-        }
-        return links;
-      },
-    },
+    miruro: miruroSource,
   },
 });
