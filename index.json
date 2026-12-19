@@ -199,7 +199,7 @@
       "path": "miruro",
       "files": {
         "manifest.json": "2ade8481608252f68994fd21494f1f4ed8316f75e0c7f5df3016f7c9d746fc15",
-        "index_v2.js": "5adab23a73ad81ef1976671915c40fc7d39dbf161a93c7fe2685590b10eeda87"
+        "index.js": "5adab23a73ad81ef1976671915c40fc7d39dbf161a93c7fe2685590b10eeda87"
       }
     },
     {
