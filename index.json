@@ -194,11 +194,11 @@
     {
       "id": "miruro",
       "name": "Miruro",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "apiVersion": 1,
       "path": "miruro",
       "files": {
-        "manifest.json": "2e58925d338460e61ed0eead47c8069dc725beea692c6bcbb5de220745cbf9c6",
+        "manifest.json": "2ade8481608252f68994fd21494f1f4ed8316f75e0c7f5df3016f7c9d746fc15",
         "index.js": "6192d12b2805d321342c3293c33fd8f242d026b9390316ec18538234b545deb2"
       }
     },

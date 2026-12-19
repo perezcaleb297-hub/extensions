@@ -2,7 +2,7 @@
   "apiVersion": 1,
   "id": "miruro",
   "name": "Miruro",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "color": "#6366F1",
   "hosts": [
     "www.miruro.to",
