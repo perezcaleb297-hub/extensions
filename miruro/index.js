@@ -51,10 +51,19 @@ const miruro = {
     const pageRes = await ctx.http.get(`${BASE_URL}/search`, {
       query: { q },
       headers: {
+        'User-Agent':
+          'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
         Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'Accept-Language': 'en-US,en;q=0.9',
+        Referer: `${BASE_URL}/`,
       },
       allowErrorStatus: true,
     });
+
+    if (pageRes.status === 403 || pageRes.status === 429) {
+      ctx.log?.warning?.('Miruro search blocked by host/WAF', { status: pageRes.status, q });
+      return [];
+    }
 
     if (!pageRes.ok) {
       throw new SourceError(`Miruro search failed (${pageRes.status})`, { status: pageRes.status, q });
@@ -104,6 +113,7 @@ const miruro = {
       const apiRes = await ctx.http.get(`${BASE_URL}/api/episodes/${encodeURIComponent(animeId)}`, {
         headers: {
           Accept: 'application/json, text/plain, */*',
+          Referer: `${BASE_URL}/`,
         },
         allowErrorStatus: true,
       });
@@ -158,7 +168,7 @@ const miruro = {
         seen.add(resolved);
 
         const label = (item.fields?.title ?? '').trim();
-        const match = label.match(/(\d+(?:\.\d+)?)/);
+        const match = label.match(/(d+(?:.d+)?)/);
         const epNum = match ? Number(match[1]) : counter;
 
         episodes.push({
@@ -207,7 +217,7 @@ const miruro = {
     }
 
     if (typeof res.body === 'string') {
-      const m3u8Matches = [...res.body.matchAll(/https?:\/\/[^\s"'<>\\]+\.m3u8[^\s"'<>\\]*/gi)];
+      const m3u8Matches = [...res.body.matchAll(/https?://[^s"'<>\]+.m3u8[^s"'<>\]*/gi)];
       if (m3u8Matches.length > 0) {
         return m3u8Matches.map((m, idx) => ({
           id: `hls-${idx}`,
